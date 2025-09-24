@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Grafico TradingView</title>
+</head>
+<body>
+  <h2>Invia il tuo screenshot H4 TradingView</h2>
+  <form id="upload-form">
+    <input type="file" id="image" accept="image/*" required />
+    <button type="submit">Invia</button>
+  </form>
+  <div id="response"></div>
+  <script>
+    document.getElementById('upload-form').onsubmit = async function(e) {
+      e.preventDefault();
+      const file = document.getElementById('image').files[0];
+      const formData = new FormData();
+      formData.append('file', file);
+
+      // Sostituisci l’URL qui sotto con il tuo webhook n8n dopo averlo creato
+      const url = "https://TUO-N8N-INSTANCE.com/webhook/grafico";
+
+      const res = await fetch(url, {
+        method: "POST",
+        body: formData
+      });
+
+      const text = await res.text();
+      document.getElementById('response').innerText = text;
+    }
+  </script>
+</body>
+</html>
